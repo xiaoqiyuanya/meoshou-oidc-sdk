@@ -14,4 +14,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "oidc-bff-android"
+rootProject.name = "meoshou-oidc-bff-android"

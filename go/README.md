@@ -4,12 +4,14 @@ This SDK is for server-side Confidential Clients. It discovers the Meoshou OIDC 
 
 It does not support Public Clients, Android/iOS token storage, browser embedding, or Client Secret storage in a mobile application.
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **Scope:** OIDC relying-party integration only (`/.well-known/openid-configuration`, `/oidc/*`). It does **not** cover the developer console API (`/api/developer/*`). Developer console auth uses SSO account cookies and `POST /api/developer/bootstrap`; that change does not affect this SDK or existing OIDC clients.
 
 ## Install
 
 ```bash
-go get github.com/xiaoqiyuanya/meoshou-oidc-sdk/go
+go get github.com/xiaoqiyuanya/meoshou-oidc-sdk/go@v0.1.0
 ```
 
 Keep `ClientSecret` only in the relying party server's environment or secret manager.

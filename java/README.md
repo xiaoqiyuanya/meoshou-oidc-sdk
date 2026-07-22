@@ -4,14 +4,47 @@ This Java 17+ Maven library is for server-side Confidential Clients. It discover
 
 It does not support Public Clients, Android/iOS token storage, embedded browser login, or Client Secret storage in a mobile application.
 
-## Build
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+## Local Build
 
 ```bash
 cd java
 mvn test
 ```
 
-The current local Maven coordinates are `cn.meoshou:meoshou-oidc-client:0.1.0-SNAPSHOT`. Publish the artifact to the selected private or public Maven repository before using it from another project. The library depends on Apache-2.0 licensed Nimbus `oauth2-oidc-sdk` 11.20.
+The development version is `io.github.xiaoqiyuanya:meoshou-oidc-client:0.1.0-SNAPSHOT`. The library depends on Apache-2.0 licensed Nimbus `oauth2-oidc-sdk` 11.20.
+
+## GitHub Packages
+
+Release artifacts are published to `https://maven.pkg.github.com/xiaoqiyuanya/meoshou-oidc-sdk`. A consumer needs a GitHub account name and a personal access token with `read:packages`. Set `GITHUB_ACTOR` and `GH_PACKAGES_TOKEN`, then configure Maven:
+
+```xml
+<settings>
+  <servers>
+    <server>
+      <id>github</id>
+      <username>${env.GITHUB_ACTOR}</username>
+      <password>${env.GH_PACKAGES_TOKEN}</password>
+    </server>
+  </servers>
+</settings>
+```
+
+```xml
+<repositories>
+  <repository>
+    <id>github</id>
+    <url>https://maven.pkg.github.com/xiaoqiyuanya/meoshou-oidc-sdk</url>
+  </repository>
+</repositories>
+
+<dependency>
+  <groupId>io.github.xiaoqiyuanya</groupId>
+  <artifactId>meoshou-oidc-client</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
 
 ## Login channels
 

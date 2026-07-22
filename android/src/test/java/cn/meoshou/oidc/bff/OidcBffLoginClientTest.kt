@@ -1,4 +1,4 @@
-package cn.mewso.sso.oidcbff
+package cn.meoshou.oidc.bff
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

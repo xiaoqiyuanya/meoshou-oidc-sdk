@@ -1,4 +1,4 @@
-package cn.mewso.sso.oidcbff
+package cn.meoshou.oidc.bff
 
 import android.content.ActivityNotFoundException
 import android.content.Context

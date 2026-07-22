@@ -1,0 +1,75 @@
+name: Publish Maven packages
+
+on:
+  push:
+    tags:
+      - "java/v*"
+      - "android/v*"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish
+        required: true
+        type: choice
+        options: [java, android]
+      version:
+        description: Release version without a v prefix
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-java:
+    if: (github.event_name == 'workflow_dispatch' && inputs.package == 'java') || startsWith(github.ref, 'refs/tags/java/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+      - id: version
+        shell: bash
+        run: |
+          version="${{ inputs.version }}"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#java/v}"
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Test and publish Java SDK
+        working-directory: java
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: mvn --batch-mode -Drevision="${{ steps.version.outputs.value }}" test deploy
+
+  publish-android:
+    if: (github.event_name == 'workflow_dispatch' && inputs.package == 'android') || startsWith(github.ref, 'refs/tags/android/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - id: version
+        shell: bash
+        run: |
+          version="${{ inputs.version }}"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#android/v}"
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+      - name: Test and publish Android SDK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gradle -p android test publish -Pversion="${{ steps.version.outputs.value }}"
